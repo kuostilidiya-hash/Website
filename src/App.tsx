@@ -28,11 +28,36 @@ const materials = [
 ];
 
 const projects = [
-  `${assets}/6f05e.png`,
-  `${assets}/daf11.png`,
-  `${assets}/371a7.png`,
-  `${assets}/51782.png`,
-  `${assets}/d0ee2.png`,
+  {
+    image: `${assets}/6f05e.png`,
+    title: "Amber Residence",
+    category: "Architectural Window · 2024",
+    description: "Custom arched panel with abstract geometric composition.",
+  },
+  {
+    image: `${assets}/daf11.png`,
+    title: "Rosetta Lumina",
+    category: "Architectural Installation · 2024",
+    description: "Circular rose window with radial copper framework.",
+  },
+  {
+    image: `${assets}/371a7.png`,
+    title: "Amber Screen",
+    category: "Interior Panel · 2024",
+    description: "Freestanding folding screen with textured fluted glass.",
+  },
+  {
+    image: `${assets}/51782.png`,
+    title: "Verdant Canopy",
+    category: "Commercial Interior · 2024",
+    description: "Ceiling stained glass installation for boutique restaurant.",
+  },
+  {
+    image: `${assets}/d0ee2.png`,
+    title: "Copper / Cream Study No. 04",
+    category: "Art Object · 2024",
+    description: "Large-scale abstract stained glass panel with dichroic accents.",
+  },
 ];
 
 const steps = [
@@ -141,15 +166,20 @@ export default function App() {
         <SectionLabel>Portfolio</SectionLabel>
         <h2>Selected Works.</h2>
         <div className="project-stack">
-          {projects.map((project, index) => (
-            <article className="project-card" key={project}>
-              <img src={project} alt={`Holodir stained-glass project ${index + 1}`} />
-              <div className="project-description">
-                <h3>Amber Residence</h3>
-                <p>Architectural Window · 2024</p>
-                <p>Custom arched panel with abstract geometric composition.</p>
-              </div>
-            </article>
+         {projects.map((project, index) => (
+           <article
+             className="project-card"
+             key={project.image}
+             tabIndex={0}
+             aria-label={project.title}
+           >
+           <img src={project.image} alt={project.title} />
+            <div className="project-description">
+            <h3>{project.title}</h3>
+            <p>{project.category}</p>
+            <p>{project.description}</p>
+          </div>
+          </article>
           ))}
         </div>
         <img
@@ -204,8 +234,8 @@ export default function App() {
             <a href="mailto:hello@holodir.com">hello@holodir.com</a>
             <a href="tel:+79991234567">+7 (999) 123–45–67</a>
           </address>
+          </div>
           <p className="copyright">© 2026 HOLODIR. All rights reserved. Handcrafted with light.</p>
-        </div>
         <div className="contact-footer">
           <Logo />
           <Navigation footer />

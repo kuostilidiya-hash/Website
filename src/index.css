@@ -233,7 +233,7 @@ main {
 
 .hero h1 {
   font-family: "Playfair Display SC:Regular", serif;
-  font-size: clamp(74px, 8.35vw, 120px);
+  font-size: clamp(64px, 6.66vw, 96px);
   font-weight: 400;
   letter-spacing: 0;
   line-height: 0.667;
@@ -311,7 +311,7 @@ main {
 .about-image {
   position: absolute;
   top: 307px;
-  right: 4.2%;
+  right: 0;
   width: min(52.8%, 760px);
   height: 424px;
   object-fit: cover;
@@ -445,6 +445,11 @@ main {
     background 300ms ease-out;
 }
 
+.project-card:focus-visible {
+  outline: 2px solid #8b5e3c;
+  outline-offset: 3px;
+}
+
 .project-card img {
   width: 250px;
   height: 250px;
@@ -455,14 +460,16 @@ main {
     transform 300ms ease-out;
 }
 
-.project-card:hover {
+.project-card:hover,
+.project-card:focus-visible {
   z-index: 2;
   width: 311px;
   height: 405px;
   background: #fafaf8;
 }
 
-.project-card:hover img {
+.project-card:hover img,
+.project-card:focus-visible img {
   width: 293px;
   height: 293px;
   transform: translate(-9px, -10px);
@@ -474,7 +481,8 @@ main {
   transition: opacity 300ms ease-out;
 }
 
-.project-card:hover .project-description {
+.project-card:hover .project-description,
+.project-card:focus-visible .project-description {
   opacity: 1;
 }
 
@@ -553,7 +561,7 @@ main {
   top: 160px;
   left: 50%;
   width: min(795px, 70%);
-  transform: translateX(-35%);
+  transform: translateX(-50%);
   text-align: center;
 }
 
@@ -624,11 +632,16 @@ main {
 }
 
 .copyright {
-  margin-top: 72px;
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  margin: 0;
   color: #8a7a6a;
   font-size: 12px;
   font-variation-settings: "opsz" 14;
   letter-spacing: 0.168px;
+  text-align: center;
 }
 
 .contact-footer .logo {
@@ -963,7 +976,7 @@ main {
 
 @media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
   }
 
   *,
